@@ -689,25 +689,28 @@ addEventListener('load', () => { if (scrollY < stageY()) scrollTo(0, stageY()); 
   function goKey(k){
     if (!ready || busy) return;
     if (k >= lastKey() - .01 && shown >= lastKey() - .05){ enterScreen(); return; }
-    mode = 'auto'; target = k; autoSpeed = Math.max(1.5, Math.abs(target - shown) / 2.4); // long jumps still land in about 2.4 s
-    stall = 0;
+    mode = 'auto'; target = k; autoSpeed = Math.max(1.8, Math.abs(target - shown) / 2.1); // a room-to-room move lands in about 2.1 s
+    if (target > shown && autoSpeed > NATIVE_MAX && target - shown < 10) autoSpeed = NATIVE_MAX; // longer forward runs (the arrival flight) stay smooth: a little slower, never stepped
+    stall = 0; noNative = nativeBlocked; // a stall only disables native playback for one move
   }
 
   // Render loop: move the shown time toward the target, seeking only once the last seek has landed
-  let seeking = false, lastT = performance.now(), lastCap = -1, stall = 0, noNative = false, playing = false;
+  let seeking = false, lastT = performance.now(), lastCap = -1, stall = 0, noNative = false, nativeBlocked = false, playing = false;
+  const NATIVE_MAX = 2.6; // forward moves up to this rate are played by the decoder (smooth); faster ones fall back to seeking
   video.addEventListener('playing', () => { playing = true; }); // iPhones take a moment to start; don't count that as a stall
   video.addEventListener('seeked', () => { seeking = false; });
   function frame(now){
     const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
     if (ready && !busy){
       const d = target - shown;
-      if (mode === 'auto' && d > .02 && autoSpeed <= 1.6 && !noNative){
+      if (mode === 'auto' && d > .02 && autoSpeed <= NATIVE_MAX && !noNative){
         // forward at near real speed: let the decoder play, it is smoother than seeking
-        if (video.paused){ playing = false; video.playbackRate = autoSpeed; video.play().catch(e => { if (e.name === 'NotAllowedError') noNative = true; }); }
+        if (video.paused){ playing = false; video.playbackRate = autoSpeed; video.play().catch(e => { if (e.name === 'NotAllowedError') noNative = nativeBlocked = true; }); }
+        else if (video.playbackRate !== autoSpeed) video.playbackRate = autoSpeed;
         const ct = video.currentTime;
         if (ct > shown + .001){ shown = ct; stall = 0; }
         else if (playing && !video.seeking && (stall += dt) > .8){ noNative = true; video.pause(); } // playing but frozen: step by seeking instead
-        if (shown >= target - .03){ video.pause(); shown = target; video.currentTime = target; mode = 'idle'; }
+        if (shown >= target - .03){ video.pause(); shown = target = Math.max(shown, video.currentTime); mode = 'idle'; }
       } else {
         if (!video.paused) video.pause();
         if (Math.abs(d) > .003){
@@ -747,7 +750,7 @@ addEventListener('load', () => { if (scrollY < stageY()) scrollTo(0, stageY()); 
     if (flick) goKey(nextKey(target, flick));                                             // a fast release glides to the next stop
     else if (!g.flicked){
       const k = keys(), near = k.reduce((a, b) => Math.abs(b - target) < Math.abs(a - target) ? b : a);
-      if (Math.abs(near - target) < .45){ mode = 'auto'; autoSpeed = 1.5; stall = 0; target = near; } // settle onto a stop close by
+      if (Math.abs(near - target) < .45){ mode = 'auto'; autoSpeed = 1.8; stall = 0; target = near; } // settle onto a stop close by
       else mode = 'idle';                                                                 // otherwise stay exactly where the user stopped
     }
     g = null;
