@@ -115,7 +115,7 @@
 (function(){
   const P = window.PLAN, {X, Y} = P, svg = document.getElementById('bp');
   const NS = 'http://www.w3.org/2000/svg';
-  const INK = '#e9f1fc', FAINT = 'rgba(233,241,252,.55)', GLASS = '#9fd3ff', ROSE = '#f2c6bb';
+  const INK = '#3b2b26', FAINT = 'rgba(59,43,38,.55)', GLASS = '#7f98a6', ROSE = '#b4705f';
   const VB = [-3.6, -3.4, 35.6, 26.2];
   svg.setAttribute('viewBox', VB.join(' '));
   const el = (tag, attrs, parent = svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
@@ -125,11 +125,11 @@
   // Sheet: grid + borders
   const defs = el('defs', {});
   const p1 = el('pattern', {id:'g1', width:1, height:1, patternUnits:'userSpaceOnUse'}, defs);
-  el('path', {d:'M1 0H0V1', fill:'none', stroke:'rgba(233,241,252,.07)', 'stroke-width':.02}, p1);
+  el('path', {d:'M1 0H0V1', fill:'none', stroke:'rgba(59,43,38,.07)', 'stroke-width':.02}, p1);
   const p5 = el('pattern', {id:'g5', width:5, height:5, patternUnits:'userSpaceOnUse'}, defs);
   el('rect', {width:5, height:5, fill:'url(#g1)'}, p5);
-  el('path', {d:'M5 0H0V5', fill:'none', stroke:'rgba(233,241,252,.14)', 'stroke-width':.03}, p5);
-  el('rect', {x:VB[0], y:VB[1], width:VB[2], height:VB[3], fill:'#173f73'});
+  el('path', {d:'M5 0H0V5', fill:'none', stroke:'rgba(59,43,38,.14)', 'stroke-width':.03}, p5);
+  el('rect', {x:VB[0], y:VB[1], width:VB[2], height:VB[3], fill:'#ebdfcf'});
   el('rect', {x:VB[0], y:VB[1], width:VB[2], height:VB[3], fill:'url(#g5)'});
   el('rect', {x:-3.3, y:-3.1, width:35, height:25.6, fill:'none', stroke:INK, 'stroke-width':.06});
   el('rect', {x:-3.15, y:-2.95, width:34.7, height:25.3, fill:'none', stroke:FAINT, 'stroke-width':.02});
@@ -150,16 +150,16 @@
     const a = i / 14 * Math.PI * 2 + .2, L = 2.1 + (i % 3) * .25;
     const ex = pc[0] + Math.cos(a) * L, ey = pc[1] + Math.sin(a) * L;
     const mx = pc[0] + Math.cos(a + .18) * L * .55, my = pc[1] + Math.sin(a + .18) * L * .55;
-    el('path', {d:`M${pc[0]} ${pc[1]} Q${mx} ${my} ${ex} ${ey}`, fill:'none', stroke:'rgba(233,241,252,.35)', 'stroke-width':.03}, palm);
+    el('path', {d:`M${pc[0]} ${pc[1]} Q${mx} ${my} ${ex} ${ey}`, fill:'none', stroke:'rgba(59,43,38,.35)', 'stroke-width':.03}, palm);
   }
   el('circle', {cx:pc[0], cy:pc[1], r:.18, fill:'none', stroke:FAINT, 'stroke-width':.03}, palm);
   txt('PATIO DE ACCESO', pr.x + pr.width/2 + 1.6, Y(395), {fs:.34, fill:FAINT, ls:.12});
   // stair to the upper floor: treads, landing and the walking line
   {
     const st = P.STAIR, b = R(st.r), n = st.risers - 1, run = b.height / n;
-    el('rect', {...b, fill:'rgba(233,241,252,.06)', stroke:INK, 'stroke-width':.03});
+    el('rect', {...b, fill:'rgba(59,43,38,.06)', stroke:INK, 'stroke-width':.03});
     for (let i = 1; i < n; i++) el('line', {x1:b.x, y1:b.y + run * i, x2:b.x + b.width, y2:b.y + run * i, stroke:FAINT, 'stroke-width':.018});
-    el('rect', {...R(st.landing), fill:'rgba(233,241,252,.06)', stroke:INK, 'stroke-width':.03});
+    el('rect', {...R(st.landing), fill:'rgba(59,43,38,.06)', stroke:INK, 'stroke-width':.03});
     const mx = b.x + b.width / 2;
     el('line', {x1:mx, y1:b.y + .3, x2:mx, y2:b.y + b.height + .5, stroke:INK, 'stroke-width':.025});
     el('path', {d:`M${mx - .14} ${b.y + b.height + .28} L${mx} ${b.y + b.height + .5} L${mx + .14} ${b.y + b.height + .28}`, fill:'none', stroke:INK, 'stroke-width':.025});
@@ -170,7 +170,7 @@
   const gT = el('g', {});
   for (const rm of P.ROOMS.filter(r => r.kind === 'terr')){
     const b = R(rm.r);
-    for (let x = b.x + .25; x < b.x + b.width; x += .25) el('line', {x1:x, y1:b.y, x2:x, y2:b.y + b.height, stroke:'rgba(233,241,252,.12)', 'stroke-width':.015}, gT);
+    for (let x = b.x + .25; x < b.x + b.width; x += .25) el('line', {x1:x, y1:b.y, x2:x, y2:b.y + b.height, stroke:'rgba(59,43,38,.12)', 'stroke-width':.015}, gT);
   }
 
   // Furniture
@@ -194,13 +194,13 @@
       else rect(f.r);
     } else {
       const cx = X(f.c[0]), cy = Y(f.c[1]), rr = f.rad / P.PX;
-      if (f.t === 'plant'){ el('circle', {cx, cy, r:rr, stroke:'rgba(190,230,200,.55)'}, gF); for (let i = 0; i < 7; i++){ const a = i/7*Math.PI*2; el('line', {x1:cx, y1:cy, x2:cx+Math.cos(a)*rr*.85, y2:cy+Math.sin(a)*rr*.85, stroke:'rgba(190,230,200,.45)'}, gF); } }
+      if (f.t === 'plant'){ el('circle', {cx, cy, r:rr, stroke:'rgba(112,128,88,.55)'}, gF); for (let i = 0; i < 7; i++){ const a = i/7*Math.PI*2; el('line', {x1:cx, y1:cy, x2:cx+Math.cos(a)*rr*.85, y2:cy+Math.sin(a)*rr*.85, stroke:'rgba(112,128,88,.45)'}, gF); } }
       else el('circle', {cx, cy, r:rr}, gF);
     }
   }
 
   // Glazing (double line + mid line), railings, windows
-  for (const g of P.GLAZING){ const b = R(g); el('rect', {...b, fill:'rgba(159,211,255,.18)', stroke:GLASS, 'stroke-width':.02}); const my = b.y + b.height/2; el('line', {x1:b.x, y1:my, x2:b.x+b.width, y2:my, stroke:GLASS, 'stroke-width':.015}); }
+  for (const g of P.GLAZING){ const b = R(g); el('rect', {...b, fill:'rgba(127,152,166,.18)', stroke:GLASS, 'stroke-width':.02}); const my = b.y + b.height/2; el('line', {x1:b.x, y1:my, x2:b.x+b.width, y2:my, stroke:GLASS, 'stroke-width':.015}); }
   for (const g of P.RAILS){ const b = R(g); el('line', {x1:b.x, y1:b.y+b.height/2, x2:b.x+b.width, y2:b.y+b.height/2, stroke:GLASS, 'stroke-width':.03}); }
   for (const g of P.WINDOWS){ const b = R(g); el('rect', {...b, fill:'none', stroke:INK, 'stroke-width':.02}); el('line', {x1:b.x, y1:b.y+b.height/2, x2:b.x+b.width, y2:b.y+b.height/2, stroke:GLASS, 'stroke-width':.03}); }
 
@@ -238,7 +238,7 @@
     const fs = o.fs, lx = X(o.at[0]), n = o.lines.length + (o.noArea ? 0 : 1);
     const h = n * fs * 1.2, w = Math.max(...o.lines.map(s => s.length)) * fs * .62 + .3;
     const top = Y(o.at[1]) - h/2;
-    el('rect', {x:lx - w/2, y:top - .08, width:w, height:h + .12, fill:'#173f73', opacity:.88, rx:.04}, gL);
+    el('rect', {x:lx - w/2, y:top - .08, width:w, height:h + .12, fill:'#ebdfcf', opacity:.88, rx:.04}, gL);
     o.lines.forEach((s, i) => txt(s, lx, top + fs * (i + 1) * 1.1, {fs, fw:600, ls:.05}, gL));
     if (!o.noArea) txt(`${a.toFixed(2)} m²`, lx, top + fs * (o.lines.length + 1) * 1.1, {fs:fs * .82, ff:'IBM Plex Mono, monospace', fill:FAINT, ls:0}, gL);
   }
@@ -276,13 +276,13 @@
   for (let k = 0; k < 2; k++){
     let d = `M${X(336)} ${sy + .35 + k*.22}`;
     for (let x = X(336); x < X(694); x += .5) d += ` q.125 -.1 .25 0 t.25 0`;
-    el('path', {d, fill:'none', stroke:'rgba(159,211,255,.45)', 'stroke-width':.025});
+    el('path', {d, fill:'none', stroke:'rgba(127,152,166,.45)', 'stroke-width':.025});
   }
 
   // Title block
   const tx = 21.6, tw = 9.7;
   const tb = el('g', {});
-  el('rect', {x:tx, y:-2.95, width:tw, height:25.3, fill:'rgba(10,30,60,.25)', stroke:INK, 'stroke-width':.03}, tb);
+  el('rect', {x:tx, y:-2.95, width:tw, height:25.3, fill:'rgba(201,143,128,.12)', stroke:INK, 'stroke-width':.03}, tb);
   const L = (s, y, o = {}) => txt(s, tx + .45, y, {anchor:'start', ...o}, tb);
   const hr = y => el('line', {x1:tx, y1:y, x2:tx+tw, y2:y, stroke:FAINT, 'stroke-width':.02}, tb);
   L('ELYSIAN', -1.4, {fs:1.05, ff:'Marcellus, Georgia, serif', ls:.32});
@@ -295,7 +295,7 @@
   // Legend
   L('SIMBOLOGÍA', 10.95, {fs:.22, ls:.05, fill:FAINT});
   const lg = [[11.6, 'Muro', () => el('rect', {x:tx+.45, y:11.45, width:1.1, height:.2, fill:INK}, tb)],
-    [12.35, 'Cancel de vidrio', () => { el('rect', {x:tx+.45, y:12.22, width:1.1, height:.12, fill:'rgba(159,211,255,.18)', stroke:GLASS, 'stroke-width':.02}, tb); }],
+    [12.35, 'Cancel de vidrio', () => { el('rect', {x:tx+.45, y:12.22, width:1.1, height:.12, fill:'rgba(127,152,166,.18)', stroke:GLASS, 'stroke-width':.02}, tb); }],
     [13.1, 'Barandal de vidrio', () => el('line', {x1:tx+.45, y1:13.03, x2:tx+1.55, y2:13.03, stroke:GLASS, 'stroke-width':.03}, tb)],
     [13.85, 'Puerta abatible', () => { el('line', {x1:tx+.45, y1:13.95, x2:tx+.45, y2:13.45, stroke:INK, 'stroke-width':.04}, tb); el('path', {d:`M${tx+.45} ${13.45} A.5 .5 0 0 1 ${tx+.95} ${13.95}`, fill:'none', stroke:FAINT, 'stroke-width':.02, 'stroke-dasharray':'.07 .05'}, tb); }],
     [14.6, 'Unidad vecina (referencia)', () => el('rect', {x:tx+.45, y:14.45, width:1.1, height:.2, fill:'none', stroke:FAINT, 'stroke-width':.025, 'stroke-dasharray':'.12 .08'}, tb)]];

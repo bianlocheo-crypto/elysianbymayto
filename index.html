@@ -20,7 +20,7 @@
    that lands on a horizontally scrolling dossier of slanted panels. Single committed look. */
 :root{
   --night:#15100f; --night-2:#211816; --ink:#2b1d19; --sand:#f1e8df; --sand-2:#e8dccf; --clay:#c98f80; --clay-deep:#9a6457;
-  --glow:#f6dcb4; --bp:#173f73; --paper-ink:#f7efe8; --muted:#8d7a73;
+  --glow:#f6dcb4; --bp:#ebdfcf; --paper-ink:#f7efe8; --muted:#8d7a73;
   --z-priv:#bf5a3f; --z-day:#3b6aa8; --z-serv:#a87f24; --z-terr:#6b3f7f; /* validated categorical order */
   --f-display:"Marcellus", "Cormorant Garamond", Georgia, serif;
   --f-body:"Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -118,9 +118,19 @@ button{font:inherit;color:inherit}
 .screen-layer img{width:100%;height:100%;object-fit:fill;display:block}
 .screen-layer.on{opacity:1}
 /* the tour dissolves into the blueprint blue as it scrolls away, so the walkthrough fades into the plan with no hard edge */
-.tour-fade{position:absolute;inset:0;z-index:5;background:var(--bp);opacity:0;pointer-events:none;will-change:opacity}
+.tour-fade{position:absolute;inset:0;z-index:4;background:var(--bp);opacity:0;pointer-events:none;will-change:opacity}
 /* phones: the flight and the tour each fill the screen and the page settles on one or the other, never halfway */
-@media (max-width:860px){ html{scroll-snap-type:y proximity} .landing,.tour,.p-bp{scroll-snap-align:start} }
+/* ---------- the visit: drone flight and villa tours play on ONE full-screen stage, crossfading into each other ---------- */
+.visit{position:relative;height:100vh;height:100lvh;overflow:hidden;background:#0d0b0a;--vb:0px}
+@supports (height:100dvh){ .visit{--vb:calc(100lvh - 100dvh)} } /* room taken by the browser bars: bottom controls stay above them */
+.visit > .landing,.visit > .tour{position:absolute;inset:0;height:auto}
+.visit > .landing{z-index:1} .visit > .tour{z-index:2}
+.visit > .tour{opacity:0;visibility:hidden;transition:opacity 1.1s ease, visibility 0s linear 1.1s}
+.visit.touring > .tour{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.visit .l-title,.visit .steps,.visit .cap,.visit .gesture-hint{margin-bottom:var(--vb)}
+.back{pointer-events:auto}
+@media (max-width:720px){ .t-top .mark{display:none} }
+@media (max-width:860px){ html{scroll-snap-type:y proximity} .visit,.p-bp{scroll-snap-align:start} }
 @media (max-width:720px){ .l-top nav{gap:12px} .l-top a{font-size:11px;letter-spacing:.14em} .mark{font-size:15px;letter-spacing:.28em} .step .lbl{display:none} .arrow{display:none} .gesture-hint{bottom:calc(46px + env(safe-area-inset-bottom, 0px))} .cap{bottom:calc(72px + env(safe-area-inset-bottom, 0px))} .l-title{flex-direction:column;align-items:flex-start} }
 @media (max-width:440px){ .l-top nav{gap:10px} .l-top nav a{font-size:10px;letter-spacing:.06em} .mark{font-size:13px;letter-spacing:.2em} }
 
@@ -134,7 +144,7 @@ button{font:inherit;color:inherit}
   padding:clamp(28px,6vh,72px) calc(var(--cut) + 3vw);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
 .panel:first-child{clip-path:polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);padding-left:max(24px, 4vw)}
 .panel:last-child{margin-right:0;clip-path:polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%)}
-.p-bp{background:var(--bp);color:#e9f1fc;grid-template-columns:1fr;align-content:center;width:100vw}
+.p-bp{background:var(--bp);color:var(--ink);grid-template-columns:1fr;align-content:center;width:100vw}
 .p-sand{background:var(--sand)} .p-sand2{background:var(--sand-2)} .p-clay{background:var(--clay);color:var(--ink)} .p-ink{background:var(--night-2);color:var(--paper-ink)}
 .p-night{background:var(--night);color:var(--paper-ink);grid-template-columns:1fr;text-align:center;justify-items:center;width:80vw}
 .txt{display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -161,11 +171,11 @@ button{font:inherit;color:inherit}
 .principles b{font-weight:600;letter-spacing:.04em}
 .bp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
 .bp-head h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,3.4vw,48px);margin:0;line-height:1.05}
-.bp-head .eyebrow{color:#9fc2ea}
+.bp-head .eyebrow{color:var(--clay-deep)}
 .toggles{display:flex;gap:16px;flex-wrap:wrap}
 .toggles label{display:inline-flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
-.toggles input{accent-color:#9fd3ff;width:16px;height:16px;margin:0}
-.sheet{overflow:auto;max-height:calc(100svh - 190px);border:1px solid rgba(233,241,252,.25)}
+.toggles input{accent-color:var(--clay-deep);width:16px;height:16px;margin:0}
+.sheet{overflow:auto;max-height:calc(100svh - 190px);border:1px solid rgba(59,43,38,.18)}
 .sheet svg{display:block;width:100%;height:auto;min-width:640px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -219,7 +229,8 @@ table.areas tr.total td{font-weight:600}
   <div class="ld-note" id="ldNote"></div>
 </div>
 
-<!-- ===================== LANDING ===================== -->
+<!-- ===================== VISIT: flight + tours on one stage ===================== -->
+<div class="visit" id="visit">
 <header class="landing" id="inicio">
   <video class="fill-video" id="flight" muted playsinline preload="auto" poster="media-r5/landing-first.jpg"></video>
   <img class="fill-video" id="flightEnd" src="media-r5/landing-last.jpg" alt="Las villas Rosea, Viridis y Caerulea de Elysian sobre una ladera de selva baja con vista al Pacífico." hidden>
@@ -256,9 +267,9 @@ table.areas tr.total td{font-weight:600}
     <div class="arrival gutter" id="arrival" aria-hidden="true"></div>
     <figcaption class="cap gutter" id="cap" aria-live="polite"><span class="idx"></span><h2></h2><p></p><button class="go" type="button" data-enter hidden>Entrar al proyecto</button></figcaption>
   </div>
-  <div class="screen-layer" id="screenLayer" aria-hidden="true"><img src="media-r5/planta-a01.jpg" alt=""></div>
   <div class="tour-ui">
     <div class="t-top gutter">
+      <button class="chip back" id="backBtn" type="button">← Las villas</button>
       <span class="mark">ELYSIAN</span>
       <div class="acts" role="group" aria-label="Villa">
         <button class="chip" data-chip="rosa" type="button" aria-pressed="true"><i style="background:#cf9384"></i>Rosea</button>
@@ -272,8 +283,9 @@ table.areas tr.total td{font-weight:600}
     <span class="gesture-hint" aria-hidden="true">Desliza o arrastra · la cámara te sigue</span>
     <div class="steps gutter" id="steps" role="tablist" aria-label="Espacios"></div>
   </div>
-  <div class="tour-fade" id="tourFade" aria-hidden="true"></div>
 </section>
+<div class="tour-fade" id="tourFade" aria-hidden="true"></div>
+</div>
 
 <!-- ===================== DOSSIER ===================== -->
 <main class="dossier" id="proyecto">
@@ -397,7 +409,7 @@ table.areas tr.total td{font-weight:600}
 </main>
 <div class="tip" id="tip" role="status"></div>
 
-<script src="plan.js"></script>
+<script src="plan.js?v=beige"></script>
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -529,7 +541,7 @@ scrollTo(0, 0);
 
   const $ = id => document.getElementById(id);
   const landing = $('inicio'), flight = $('flight'), flightEnd = $('flightEnd');
-  const tour = $('recorrido'), stage = $('tourStage'), stepsEl = $('steps'), layer = $('screenLayer'), veil = $('veil');
+  const tour = $('recorrido'), stage = $('tourStage'), stepsEl = $('steps'), veil = $('veil'), visit = $('visit');
   const video = $('tourVideo'), cap = $('cap'), arrival = $('arrival');
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -647,12 +659,17 @@ scrollTo(0, 0);
   async function enterVilla(v){
     // unlock the video inside the tap itself: iPhones only decode frames for seeking after a play() from a gesture
     video.play().then(() => { if (mode !== 'auto') video.pause(); }).catch(() => {});
-    if (!reduce){ veil.classList.add('on'); }
+    if (Math.abs(visit.getBoundingClientRect().top) > 2) visit.scrollIntoView();
     await setVilla(v, 0);
-    tour.scrollIntoView();
-    requestAnimationFrame(() => veil.classList.remove('on'));
-    goKey(firstKey()); // the arrival flight plays on its own to the entrance
+    visit.classList.add('touring');   // the villa's film fades in over the hillside, on the same screen
+    goKey(firstKey());                // the arrival flight plays on its own to the entrance
   }
+  function backToVillas(){
+    if (busy) return;
+    mode = 'idle'; video.pause();
+    visit.classList.remove('touring'); // fade back to the three villas; pick another one from there
+  }
+  $('backBtn').addEventListener('click', backToVillas);
   document.querySelectorAll('[data-chip]').forEach(c => c.addEventListener('click', () => { if (c.dataset.chip !== villa) setVilla(c.dataset.chip, shown); }));
 
   function nextKey(t, dir){
@@ -779,7 +796,7 @@ scrollTo(0, 0);
   tour.addEventListener('pointerup', dragEnd); tour.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id){ drag = null; g = null; mode = 'idle'; } });
 
   addEventListener('keydown', e => {
-    if (!inView || busy || !ready) return;
+    if (!inView || busy || !ready || !visit.classList.contains('touring')) return;
     if (e.key === 'ArrowRight'){ e.preventDefault(); goKey(nextKey(target, 1)); }
     if (e.key === 'ArrowLeft'){ e.preventDefault(); goKey(nextKey(target, -1)); }
   });
@@ -787,39 +804,28 @@ scrollTo(0, 0);
   $('nextBtn').addEventListener('click', () => goKey(nextKey(target, 1)));
   new IntersectionObserver(es => {
     inView = es[0].intersectionRatio > .55;
-    if (inView && !ready) setVilla(villa, 0).then(() => goKey(firstKey()));
   }, {threshold:[0, .55, 1]}).observe(tour);
 
-  // ---------- into the TV: the screen grows into the page, the room scales up behind it ----------
-  function screenRect(){
-    const b = coverBox(tour.clientWidth, tour.clientHeight, FILM), f = TV[villa];
-    return {x:b.x + b.w * f[0], y:b.y + b.h * f[1], w:b.w * f[2], h:b.h * f[3]};
-  }
+  // ---------- into the project: the camera pushes in while the room dissolves into the beige of the plans ----------
   async function enterScreen(){
     if (busy || !ready) return;
     busy = true; mode = 'idle'; video.pause();
-    if (Math.abs(shown - lastKey()) > .05){ shown = target = lastKey(); await new Promise(r => { video.addEventListener('seeked', r, {once:true}); video.currentTime = shown; }); }
     tour.classList.add('entering');
-    const r = screenRect(), W = tour.clientWidth, H = tour.clientHeight;
-    Object.assign(layer.style, {transition:'none', left:r.x + 'px', top:r.y + 'px', width:r.w + 'px', height:r.h + 'px'});
-    layer.classList.add('on');
     const land = () => {
       document.getElementById('proyecto').scrollIntoView();
       requestAnimationFrame(() => {
-        layer.classList.remove('on'); stage.style.transition = 'none'; stage.style.transform = ''; tour.classList.remove('entering');
+        stage.style.transition = 'none'; stage.style.transform = ''; tour.classList.remove('entering');
         veil.classList.remove('on'); busy = false;
       });
     };
     if (reduce){ land(); return; }
-    stage.style.transformOrigin = `${r.x + r.w / 2}px ${r.y + r.h / 2}px`;
+    veil.style.background = 'var(--bp)'; veil.style.transition = 'opacity 1.1s ease';
+    stage.style.transformOrigin = '50% 45%';
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      const ease = 'cubic-bezier(.7,0,.2,1)';
-      layer.style.transition = `left 1.4s ${ease}, top 1.4s ${ease}, width 1.4s ${ease}, height 1.4s ${ease}`;
-      Object.assign(layer.style, {left:'0px', top:'0px', width:W + 'px', height:H + 'px'});
-      stage.style.transition = `transform 1.4s ${ease}`; stage.style.transform = `scale(${Math.max(W / r.w, H / r.h) * 1.02})`;
+      stage.style.transition = 'transform 1.8s cubic-bezier(.4,0,.2,1)'; stage.style.transform = 'scale(1.1)';
+      veil.classList.add('on');
     }));
-    setTimeout(() => { veil.style.background = 'var(--bp)'; veil.classList.add('on'); }, 1350);
-    setTimeout(() => { land(); setTimeout(() => { veil.style.background = ''; }, 500); }, 1800);
+    setTimeout(() => { land(); setTimeout(() => { veil.style.background = ''; veil.style.transition = ''; }, 1300); }, 1250);
   }
   document.addEventListener('click', e => { if (e.target.closest('[data-enter]')) enterScreen(); });
   $('enterBtn').addEventListener('click', enterScreen);
@@ -849,10 +855,10 @@ scrollTo(0, 0);
   addEventListener('scroll', onScroll, {passive:true});
   addEventListener('resize', sizeTrack); wide.addEventListener('change', sizeTrack);
   sizeTrack();
-  $('backVillas').addEventListener('click', () => { landing.scrollIntoView(); });
+  $('backVillas').addEventListener('click', () => { visit.scrollIntoView(); backToVillas(); });
   // walkthrough -> blueprints: fade the tour to the blueprint blue as it leaves the screen
   const tourFade = $('tourFade');
-  function fadeTour(){ const r = tour.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height * .6))); tourFade.style.opacity = p.toFixed(3); }
+  function fadeTour(){ const r = visit.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height * .6))); tourFade.style.opacity = p.toFixed(3); }
   addEventListener('scroll', fadeTour, {passive:true}); addEventListener('resize', fadeTour); fadeTour();
 })();
 </script>
