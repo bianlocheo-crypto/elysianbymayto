@@ -117,6 +117,10 @@ button{font:inherit;color:inherit}
 .screen-layer{position:absolute;z-index:4;overflow:hidden;background:var(--bp);opacity:0;pointer-events:none}
 .screen-layer img{width:100%;height:100%;object-fit:fill;display:block}
 .screen-layer.on{opacity:1}
+/* the tour dissolves into the blueprint blue as it scrolls away, so the walkthrough fades into the plan with no hard edge */
+.tour-fade{position:absolute;inset:0;z-index:5;background:var(--bp);opacity:0;pointer-events:none;will-change:opacity}
+/* phones: the flight and the tour each fill the screen and the page settles on one or the other, never halfway */
+@media (max-width:860px){ html{scroll-snap-type:y proximity} .landing,.tour,.p-bp{scroll-snap-align:start} }
 @media (max-width:720px){ .l-top nav{gap:12px} .l-top a{font-size:11px;letter-spacing:.14em} .mark{font-size:15px;letter-spacing:.28em} .step .lbl{display:none} .arrow{display:none} .gesture-hint{bottom:calc(46px + env(safe-area-inset-bottom, 0px))} .cap{bottom:calc(72px + env(safe-area-inset-bottom, 0px))} .l-title{flex-direction:column;align-items:flex-start} }
 @media (max-width:440px){ .l-top nav{gap:10px} .l-top nav a{font-size:10px;letter-spacing:.06em} .mark{font-size:13px;letter-spacing:.2em} }
 
@@ -268,6 +272,7 @@ table.areas tr.total td{font-weight:600}
     <span class="gesture-hint" aria-hidden="true">Desliza o arrastra · la cámara te sigue</span>
     <div class="steps gutter" id="steps" role="tablist" aria-label="Espacios"></div>
   </div>
+  <div class="tour-fade" id="tourFade" aria-hidden="true"></div>
 </section>
 
 <!-- ===================== DOSSIER ===================== -->
@@ -394,6 +399,8 @@ table.areas tr.total td{font-weight:600}
 
 <script src="plan.js"></script>
 <script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+scrollTo(0, 0);
 /* ---------- Dossier drawings and charts (from the shared plan data) ---------- */
 (() => {
   const P = window.PLAN, X = P.X, Y = P.Y, NS = 'http://www.w3.org/2000/svg';
@@ -843,5 +850,9 @@ table.areas tr.total td{font-weight:600}
   addEventListener('resize', sizeTrack); wide.addEventListener('change', sizeTrack);
   sizeTrack();
   $('backVillas').addEventListener('click', () => { landing.scrollIntoView(); });
+  // walkthrough -> blueprints: fade the tour to the blueprint blue as it leaves the screen
+  const tourFade = $('tourFade');
+  function fadeTour(){ const r = tour.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height * .6))); tourFade.style.opacity = p.toFixed(3); }
+  addEventListener('scroll', fadeTour, {passive:true}); addEventListener('resize', fadeTour); fadeTour();
 })();
 </script>
