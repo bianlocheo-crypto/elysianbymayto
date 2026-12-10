@@ -346,6 +346,19 @@
     'LIQUIDACIÓN ANTICIPADA POSIBLE': 'EARLY PAYOFF ALLOWED',
     'Gráfica del saldo a favor del fundador, de $3,000,000 a $3,900,000 en 24 meses.': 'Chart of the balance owed to the founder, from $3,000,000 to $3,900,000 over 24 months.',
     '04 · Garantía': '04 · Guarantee',
+    '3 escenarios': '3 scenarios',
+    '04 · Tres escenarios': '04 · Three scenarios',
+    'En los tres escenarios, el inversionista gana.': 'In all three scenarios, the investor wins.',
+    'El contrato prevé tres resultados. En los dos primeros, el inversionista recibe su capital con rendimiento. En el tercero, si no se le liquida en el plazo pactado, se queda con la casa demo terminada en lugar del pago, conforme a la garantía que se formalice e inscriba. Mientras la garantía esté vigente, la casa demo no se vende.':
+      'The contract provides for three outcomes. In the first two, the investor gets their capital back with a return. In the third, if they are not paid within the agreed term, they keep the finished demo house instead of the payment, under the guarantee to be formalized and registered. While the guarantee is in force, the demo house is not sold.',
+    'Escenario 1 · Al mes 12: capital + 15%': 'Scenario 1 · At month 12: capital + 15%',
+    'Escenario 2 · Al mes 24: capital + 30%': 'Scenario 2 · At month 24: capital + 30%',
+    'Escenario 3 · Sin liquidación: la casa demo terminada': 'Scenario 3 · Not repaid: the finished demo house',
+    'En el escenario 3, el inversionista recibe solo la propiedad, en lugar del pago: una casa terminada con valor comercial estimado de': 'In scenario 3, the investor receives only the property, instead of the payment: a finished house with an estimated market value of',
+    ', y el terreno le sale gratis. Este escenario supone la casa demo terminada y la garantía formalizada e inscrita. La cobertura real dependerá del avalúo.':
+      ', and the land comes free. This scenario assumes the demo house is finished and the guarantee is formalized and registered. Actual coverage will depend on the appraisal.',
+    'Con el 85% del terreno ya pagado, Elysian busca $3,000,000 MXN: $1 M para notaría y permisos, y $2 M para construir la casa demo. En los tres escenarios, el inversionista gana: recibe 15% a 12 meses o 30% a 24 meses, y si no se le liquida en ese plazo, se queda con la casa demo terminada, con valor estimado de $4.0 a $4.5 M, en lugar del pago.':
+      'With 85% of the land already paid, Elysian is raising $3,000,000 MXN: $1 M for the notary and permits, and $2 M to build the demo house. In all three scenarios, the investor wins: they receive 15% at 12 months or 30% at 24 months, and if not paid within that term, they keep the finished demo house, with an estimated value of $4.0 to $4.5 M, instead of the payment.',
     'Si no se le paga, se queda con la casa.': 'If they aren’t paid, they keep the house.',
     'Si el capital y el rendimiento no se liquidan en el plazo pactado, el inversionista se queda con la casa demo terminada, conforme a la garantía que se formalice e inscriba. Mientras la garantía esté vigente, la casa demo no se vende.':
       'If the capital and return are not paid within the agreed term, the investor keeps the finished demo house, under the guarantee to be formalized and registered. While the guarantee is in force, the demo house is not sold.',
@@ -474,7 +487,7 @@
   const isUpper = s => s === s.toUpperCase() && /[A-ZÁÉÍÓÚÑ]{2}/.test(s);
   const adapt = (src, out) => isUpper(src) ? out.toUpperCase() : /^[a-záéíóúñ]/.test(src) ? out.charAt(0).toLowerCase() + out.slice(1) : out;
   const T = s => {
-    if (!/[A-Za-zÁ-ú]{2}/.test(s)) return null;
+    if (!/[A-Za-zÁ-ú]/.test(s)) return null;
     const k = norm(s);
     if (Object.prototype.hasOwnProperty.call(D, k)) return D[k];
     const low = LOW.get(k.toLowerCase()); if (low !== undefined) return adapt(k, low);

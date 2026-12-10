@@ -166,7 +166,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .track{height:14px;background:var(--night-2);border-radius:2px;overflow:hidden}
 .track i{display:block;height:100%;width:var(--w);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .in .track i{transform:scaleX(1)}
-.cmp-row:nth-child(2) .track i{transition-delay:.15s}.cmp-row:nth-child(3) .track i{transition-delay:.3s}
+.cmp-row:nth-child(2) .track i{transition-delay:.15s}.cmp-row:nth-child(3) .track i{transition-delay:.3s}.cmp-row:nth-child(4) .track i{transition-delay:.45s}
 .gap-box{margin-top:8px;padding:16px 18px;border-left:2px solid var(--clay);background:rgba(201,143,128,.06);font-size:14.5px;color:#d9c9bf}
 .gap-box b{color:var(--paper-ink)}
 
@@ -341,7 +341,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <a href="#modelo"><i>01</i>Cómo funciona</a>
   <a href="#fondos"><i>02</i>Uso de fondos</a>
   <a href="#rendimiento"><i>03</i>Rendimiento</a>
-  <a href="#garantia"><i>04</i>Garantía</a>
+  <a href="#garantia"><i>04</i>3 escenarios</a>
   <a href="#ventas"><i>05</i>Ventas por bloques</a>
   <a href="#prelacion"><i>06</i>Prelación</a>
   <a href="#escenarios"><i>07</i>Escenarios</a>
@@ -427,8 +427,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <!-- 04 -->
 <section class="sec gutter" id="garantia"><div class="wrap">
   <div class="sec-head">
-    <div><span class="eyebrow rv">04 · Garantía</span><h2 class="rv d1">Si no se le paga, se queda con la casa.</h2></div>
-    <p class="rv d2">Si el capital y el rendimiento no se liquidan en el plazo pactado, el inversionista se queda con la casa demo terminada, conforme a la garantía que se formalice e inscriba. Mientras la garantía esté vigente, la casa demo no se vende.</p>
+    <div><span class="eyebrow rv">04 · Tres escenarios</span><h2 class="rv d1">En los tres escenarios, el inversionista gana.</h2></div>
+    <p class="rv d2">El contrato prevé tres resultados. En los dos primeros, el inversionista recibe su capital con rendimiento. En el tercero, si no se le liquida en el plazo pactado, se queda con la casa demo terminada en lugar del pago, conforme a la garantía que se formalice e inscriba. Mientras la garantía esté vigente, la casa demo no se vende.</p>
   </div>
   <div class="guar">
     <div class="rv" id="house">
@@ -460,10 +460,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     </div>
     <div class="rv d2">
       <div class="cmp">
-        <div class="cmp-row"><div class="lbl"><span>Valor comercial estimado de la casa demo terminada</span><b>$4.0–4.5 M</b></div><div class="track"><i style="--w:100%;background:linear-gradient(90deg,#b98a60,var(--glow))"></i></div></div>
-        <div class="cmp-row"><div class="lbl"><span>Pago al fundador al mes 24</span><b>$3,900,000</b></div><div class="track"><i style="--w:86.67%;background:var(--clay)"></i></div></div>
+        <div class="cmp-row"><div class="lbl"><span>Escenario 1 · Al mes 12: capital + 15%</span><b>$3,450,000</b></div><div class="track"><i style="--w:76.67%;background:#b07a6c"></i></div></div>
+        <div class="cmp-row"><div class="lbl"><span>Escenario 2 · Al mes 24: capital + 30%</span><b>$3,900,000</b></div><div class="track"><i style="--w:86.67%;background:var(--clay)"></i></div></div>
+        <div class="cmp-row"><div class="lbl"><span>Escenario 3 · Sin liquidación: la casa demo terminada</span><b>$4.0–4.5 M</b></div><div class="track"><i style="--w:100%;background:linear-gradient(90deg,#b98a60,var(--glow))"></i></div></div>
         <div class="cmp-row"><div class="lbl"><span>Capital invertido</span><b>$3,000,000</b></div><div class="track"><i style="--w:66.67%;background:#5a4640"></i></div></div>
-        <div class="gap-box">En el peor caso, el inversionista recibe una propiedad terminada con valor comercial estimado de <b>$4.0 a $4.5 M</b> a cambio de <b>$3.0 M</b>: recupera su capital y gana en valor de propiedad, y el terreno le sale gratis. La garantía es un <b>respaldo</b>, no la fuente principal de repago: el capital y el rendimiento se pagan con las escrituras de las villas vendidas. La cobertura real dependerá del avalúo y de los términos de la garantía.</div>
+        <div class="gap-box">En el escenario 3, el inversionista recibe solo la propiedad, en lugar del pago: una casa terminada con valor comercial estimado de <b>$4.0 a $4.5 M</b> a cambio de <b>$3.0 M</b>, y el terreno le sale gratis. Este escenario supone la casa demo terminada y la garantía formalizada e inscrita. La cobertura real dependerá del avalúo.</div>
       </div>
     </div>
   </div>
@@ -603,7 +604,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   </div>
   <div class="quote rv">
     <span class="eyebrow">En una frase</span>
-    <p>Con el 85% del terreno ya pagado, Elysian busca $3,000,000 MXN: $1 M para notaría y permisos, y $2 M para construir la casa demo. El inversionista recibe 15% a 12 meses o 30% a 24 meses, y si no se le liquida en ese plazo, se queda con la casa demo terminada, con valor estimado de $4.0 a $4.5 M.</p>
+    <p>Con el 85% del terreno ya pagado, Elysian busca $3,000,000 MXN: $1 M para notaría y permisos, y $2 M para construir la casa demo. En los tres escenarios, el inversionista gana: recibe 15% a 12 meses o 30% a 24 meses, y si no se le liquida en ese plazo, se queda con la casa demo terminada, con valor estimado de $4.0 a $4.5 M, en lugar del pago.</p>
   </div>
 </div></section>
 </main>
