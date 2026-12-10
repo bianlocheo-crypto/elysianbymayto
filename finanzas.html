@@ -102,7 +102,7 @@ a{color:inherit}
 .split > div{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .in .split > div{transform:scaleX(1)}
 .split .a{flex:1;background:linear-gradient(135deg,#3a2a26,#4a332d)}
-.split .b{flex:1;background:linear-gradient(135deg,#7d5248,var(--clay));transition-delay:.25s}
+.split .b{flex:2;background:linear-gradient(135deg,#7d5248,var(--clay));transition-delay:.25s}
 .split span{font:600 11px/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
 .split .seam{position:absolute;top:0;bottom:0;left:50%;width:2px;background:repeating-linear-gradient(to bottom,var(--glow) 0 6px,transparent 6px 12px);opacity:0;transition:opacity .6s 1.3s}
 .in .split .seam{opacity:.9}
@@ -161,7 +161,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .cmp{display:grid;gap:18px}
 .cmp-row .lbl{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
 .cmp-row .lbl span{font-size:14.5px;color:#d9c9bf}
-.cmp-row .lbl b{font:500 18px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.cmp-row .lbl b{white-space:nowrap;font:500 18px/1 var(--f-mono);font-variant-numeric:tabular-nums}
 .track{height:14px;background:var(--night-2);border-radius:2px;overflow:hidden}
 .track i{display:block;height:100%;width:var(--w);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .in .track i{transform:scaleX(1)}
@@ -324,9 +324,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <nav aria-label="Secciones"><a href="./#recorrido">Recorrido</a><a href="./#proyecto">Proyecto</a><a href="galeria.html">Galería</a><a href="finanzas.html" aria-current="page">Finanzas</a></nav>
   </div>
   <div class="in gutter"><div class="wrap">
-    <span class="eyebrow">Plan financiero · Propuesta preliminar · Noviembre 2026</span>
+    <span class="eyebrow">Plan financiero · Propuesta preliminar · Diciembre 2026</span>
     <h1>Finanzas</h1>
-    <p class="lead">El terreno ya está apalabrado. Buscamos un inversionista fundador para escriturarlo y terminar la casa demo con socios estratégicos. Con la demo abierta, Elysian crece por bloques, financiado con lo que los compradores ya pagaron.</p>
+    <p class="lead">Ya está liquidado el 85% del terreno, valuado en alrededor de $13 millones. Buscamos un inversionista fundador para cubrir notaría, permisos y la obra de la casa demo con socios estratégicos. Con la demo abierta, Elysian crece por bloques, financiado con lo que los compradores ya pagaron.</p>
     <div class="kpis">
       <div class="kpi"><b><span class="num" data-count="3000000" data-pre="$">$0</span><small>MXN</small></b><span>Capital fundador</span></div>
       <div class="kpi"><b><span class="num" data-count="15" data-suf="%">0%</span></b><span>Interés simple anual</span></div>
@@ -352,12 +352,12 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <section class="sec gutter" id="modelo"><div class="wrap">
   <div class="sec-head">
     <div><span class="eyebrow rv">01 · Cómo funciona</span><h2 class="rv d1">Un capital, una demo, y el proyecto crece solo.</h2></div>
-    <p class="rv d2">El capital fundador cubre dos cosas: la escritura del terreno y la casa demo. A partir de ahí, cada bloque de villas se financia con los anticipos y pagos de avance que los compradores ya pagaron, no con deuda nueva.</p>
+    <p class="rv d2">El terreno ya está casi pagado. El capital fundador cubre dos cosas: notaría y trámites de construcción, y la obra de la casa demo. A partir de ahí, cada bloque de villas se financia con los anticipos y pagos de avance que los compradores ya pagaron, no con deuda nueva.</p>
   </div>
   <div class="flow" id="flow">
     <div class="flow-line"></div>
-    <div class="step"><span class="k">PASO 1</span><h3>Terreno apalabrado</h3><p>Ya hay un acuerdo de palabra con el dueño del terreno. Al cierre se fijan precio, titularidad, fecha de escritura y forma de pago.</p><span class="tag">Acuerdo existente</span></div>
-    <div class="step"><span class="k">PASO 2</span><h3>Entra el fundador</h3><p>$3,000,000 MXN para escriturar el terreno y terminar la casa demo. El dinero se libera conforme se cumplen los hitos.</p><span class="tag">$3.0 M · 15% simple</span></div>
+    <div class="step"><span class="k">PASO 1</span><h3>Terreno 85% liquidado</h3><p>Ya se pagó el 85% del valor del terreno, de alrededor de $13,000,000 MXN. El saldo se liquida según lo pactado con el dueño.</p><span class="tag">85% pagado · ~$13 M</span></div>
+    <div class="step"><span class="k">PASO 2</span><h3>Entra el fundador</h3><p>$3,000,000 MXN: $1,000,000 para notaría, licencias y master plan, y $2,000,000 para construir la casa demo. El dinero se libera conforme se cumplen los hitos.</p><span class="tag">$3.0 M · 15% simple</span></div>
     <div class="step"><span class="k">PASO 3</span><h3>Abre la casa demo</h3><p>Se construye con socios estratégicos que mejoran condiciones de compra y controlan el costo por villa. Su apertura activa el primer bloque comercial.</p><span class="tag">Activa el bloque 1</span></div>
     <div class="step"><span class="k">PASO 4</span><h3>Preventas por bloques</h3><p>Friends &amp; Family y preventa pública pagan anticipos y avances de obra. Lo que se cobra financia las siguientes unidades.</p><span class="tag">Autofinanciado</span></div>
     <div class="step"><span class="k">PASO 5</span><h3>Repago al fundador</h3><p>Lo que entra con las escrituras de las villas se reserva para pagar capital e interés, a más tardar en el mes 24.</p><span class="tag">$3.9 M al mes 24</span></div>
@@ -368,22 +368,21 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <section class="sec gutter" id="fondos"><div class="wrap">
   <div class="sec-head">
     <div><span class="eyebrow rv">02 · Uso de fondos</span><h2 class="rv d1">Cada peso tiene un destino.</h2></div>
-    <p class="rv d2">El capital tiene dos destinos. La proporción exacta entre ambos se fija con la liquidación notarial y el presupuesto de obra pendiente acordado con los socios.</p>
+    <p class="rv d2">El capital tiene dos destinos con montos definidos: un tercio para dejar el proyecto listo para construir, en notaría y trámites, y dos tercios para la obra de la casa demo.</p>
   </div>
   <div class="funds">
     <div class="rv" id="fundsbar">
       <div class="bar-total"><span class="eyebrow">Capital total solicitado</span><b>$3,000,000 <small class="note">MXN</small></b></div>
-      <div class="split"><div class="a"><span>Escrituración del terreno</span></div><div class="b"><span>Terminación de la casa demo</span></div><i class="seam"></i></div>
-      <p class="note seam-note">↔ La línea punteada aún no tiene posición fija: se define al cierre notarial y con el presupuesto de obra.</p>
+      <div class="split"><div class="a"><span>Notaría y trámites · $1.0 M</span></div><div class="b"><span>Obra de la casa demo · $2.0 M</span></div></div>
       <div class="fund-cards">
-        <div class="fcard"><h4><i style="background:#4a332d"></i>Escrituración del terreno</h4><p>Liquidación de notaría, registro y conceptos exigibles al cierre según el acuerdo del terreno.</p></div>
-        <div class="fcard"><h4><i style="background:var(--clay)"></i>Terminación de la casa demo</h4><p>Presupuesto acordado con los socios estratégicos, con alcance, calendario y pagos por avance.</p></div>
+        <div class="fcard"><h4><i style="background:#4a332d"></i>Notaría y trámites · $1,000,000</h4><p>Trabajo notarial y terminación de toda la tramitología de construcción: licencias de construcción, master plan y demás permisos.</p></div>
+        <div class="fcard"><h4><i style="background:var(--clay)"></i>Obra de la casa demo · $2,000,000</h4><p>Construcción de la casa demo con los socios estratégicos, con alcance, calendario y pagos por avance.</p></div>
       </div>
     </div>
     <div class="rv d2">
       <h3 class="side-h">Desembolsos contra hitos</h3>
       <ol class="milestones">
-        <li><b>Escritura</b>Los recursos del terreno se liberan contra la liquidación y la documentación de cierre.</li>
+        <li><b>Trámites</b>Los recursos de notaría y permisos se liberan contra cada trámite y su comprobante.</li>
         <li><b>Obra</b>Los pagos de obra se programan contra presupuesto y estimaciones verificadas.</li>
         <li><b>Alcance asegurado</b>Se confirma que el alcance de la demo y las aportaciones de los socios alcanzan para terminarla con los recursos comprometidos.</li>
       </ol>
@@ -395,7 +394,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <section class="sec gutter" id="rendimiento"><div class="wrap">
   <div class="sec-head">
     <div><span class="eyebrow rv">03 · Rendimiento del fundador</span><h2 class="rv d1">Mueve el tiempo y mira crecer tu capital.</h2></div>
-    <p class="rv d2">Préstamo privado a 24 meses con interés simple del 15% anual, sin capitalización. Durante los primeros 12 meses no se puede liquidar antes de tiempo. Después, el proyecto puede pagar en cualquier momento el capital más el interés acumulado a esa fecha.</p>
+    <p class="rv d2">Mismo plan de pago: a 12 meses el inversionista recibe su capital más el 15%; a 24 meses, su capital más el 30%. Es interés simple del 15% anual, sin capitalización. Durante los primeros 12 meses no se puede liquidar antes de tiempo. Después, el proyecto puede pagar en cualquier momento el capital más el interés acumulado a esa fecha.</p>
   </div>
   <div class="sim">
     <div class="sim-panel rv">
@@ -427,8 +426,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <!-- 04 -->
 <section class="sec gutter" id="garantia"><div class="wrap">
   <div class="sec-head">
-    <div><span class="eyebrow rv">04 · Garantía</span><h2 class="rv d1">Un respaldo con nombre y dirección.</h2></div>
-    <p class="rv d2">Si al mes 24 queda pendiente cualquier parte del capital o del interés, se contempla adjudicar y escriturar al inversionista una participación indivisa del 50% en la casa demo, conforme a la garantía que se formalice e inscriba. Mientras la garantía esté vigente, la casa demo no se vende.</p>
+    <div><span class="eyebrow rv">04 · Garantía</span><h2 class="rv d1">Si no se le paga, se queda con la casa.</h2></div>
+    <p class="rv d2">Si el capital y el rendimiento no se liquidan en el plazo pactado, el inversionista se queda con la casa demo terminada, conforme a la garantía que se formalice e inscriba. Mientras la garantía esté vigente, la casa demo no se vende.</p>
   </div>
   <div class="guar">
     <div class="rv" id="house">
@@ -441,7 +440,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
           <!-- two-level arcade facade -->
           <g clip-path="url(#hc)">
             <rect x="30" y="60" width="340" height="230" fill="url(#hat)"/>
-            <rect class="half" x="200" y="60" width="170" height="230" fill="#c98f80" opacity=".85"/>
+            <rect class="half" x="30" y="60" width="340" height="230" fill="#c98f80" opacity=".85"/>
           </g>
           <g fill="none" stroke="#f7efe8" stroke-width="1.6">
             <rect x="30" y="60" width="340" height="230"/>
@@ -453,18 +452,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
             <path d="M212 290 V232 a30 30 0 0 1 60 0 V290"/>
             <path d="M288 290 V232 a30 30 0 0 1 60 0 V290"/>
           </g>
-          <line x1="200" y1="44" x2="200" y2="300" stroke="#f6dcb4" stroke-width="1.4" stroke-dasharray="5 5"/>
           <line x1="10" y1="290" x2="390" y2="290" stroke="#f7efe8" stroke-width="1.6"/>
         </svg>
       </div>
-      <div class="house-cap"><span>Casa demo · valor estimado $3.5 M</span><span style="color:var(--clay)">50% indiviso</span></div>
+      <div class="house-cap"><span>Casa demo terminada · valor estimado <span style="white-space:nowrap">$4.0–4.5 M</span></span><span style="color:var(--clay)">100% al inversionista</span></div>
     </div>
     <div class="rv d2">
       <div class="cmp">
-        <div class="cmp-row"><div class="lbl"><span>Pago al fundador al mes 24</span><b>$3,900,000</b></div><div class="track"><i style="--w:100%;background:linear-gradient(90deg,#b98a60,var(--glow))"></i></div></div>
-        <div class="cmp-row"><div class="lbl"><span>Valor comercial estimado de la casa demo completa</span><b>$3,500,000</b></div><div class="track"><i style="--w:89.74%;background:#5a4640"></i></div></div>
-        <div class="cmp-row"><div class="lbl"><span>Referencia proporcional del 50%</span><b>$1,750,000</b></div><div class="track"><i style="--w:44.87%;background:var(--clay)"></i></div></div>
-        <div class="gap-box">La garantía es un <b>respaldo</b>, no la fuente principal de repago: el capital y el interés se pagan con las escrituras de las villas vendidas. Frente al pago de $3,900,000, la diferencia ilustrativa contra la referencia del 50% es de <b>$2,150,000</b>, antes de gastos y ajustes por copropiedad. La cobertura real dependerá del avalúo, de los términos de la garantía y del valor que se fije cuando se exija la deuda.</div>
+        <div class="cmp-row"><div class="lbl"><span>Valor comercial estimado de la casa demo terminada</span><b>$4.0–4.5 M</b></div><div class="track"><i style="--w:100%;background:linear-gradient(90deg,#b98a60,var(--glow))"></i></div></div>
+        <div class="cmp-row"><div class="lbl"><span>Pago al fundador al mes 24</span><b>$3,900,000</b></div><div class="track"><i style="--w:86.67%;background:var(--clay)"></i></div></div>
+        <div class="cmp-row"><div class="lbl"><span>Capital invertido</span><b>$3,000,000</b></div><div class="track"><i style="--w:66.67%;background:#5a4640"></i></div></div>
+        <div class="gap-box">En el peor caso, el inversionista recibe una propiedad terminada con valor comercial estimado de <b>$4.0 a $4.5 M</b> a cambio de <b>$3.0 M</b>: recupera su capital y gana en valor de propiedad, y el terreno le sale gratis. La garantía es un <b>respaldo</b>, no la fuente principal de repago: el capital y el rendimiento se pagan con las escrituras de las villas vendidas. La cobertura real dependerá del avalúo y de los términos de la garantía.</div>
       </div>
     </div>
   </div>
@@ -543,7 +541,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <div class="src rv"><span class="coin">$</span><div><b>Cobro por escrituración</b><span>Saldo que paga cada comprador al escriturar su villa</span></div></div>
     <div class="tier"><div class="pipe"><i class="drop"></i><span class="n">1</span></div><div class="basin"><span class="who">Proyecto</span><h4>Obligaciones y reservas de obra</h4><p>Obligaciones exigibles y reservas para terminar y entregar las villas comprometidas.</p></div></div>
     <div class="tier you"><div class="pipe"><i class="drop"></i><span class="n">2</span></div><div class="basin"><span class="who">Fundador</span><h4>Capital e interés del fundador</h4><p>Reserva de repago hasta cubrir $3,900,000 a más tardar en el mes 24. La venta de la demo no cuenta mientras respalde la garantía.</p></div></div>
-    <div class="tier"><div class="pipe"><i class="drop"></i><span class="n">3</span></div><div class="basin"><span class="who">Terreno</span><h4>Liquidación del terreno</h4><p>Según lo pactado al cierre: pago al cierre, contraprestación diferida o entrega en especie.</p></div></div>
+    <div class="tier"><div class="pipe"><i class="drop"></i><span class="n">3</span></div><div class="basin"><span class="who">Terreno</span><h4>Saldo del terreno</h4><p>El 15% restante del terreno, según lo pactado con el dueño: pago diferido o entrega en especie.</p></div></div>
     <div class="tier"><div class="pipe"><i class="drop"></i><span class="n">4</span></div><div class="basin"><span class="who">Socios</span><h4>Remanente</h4><p>Se distribuye conforme a los acuerdos del proyecto.</p></div></div>
     <button class="chip replay" type="button" id="replay" style="justify-self:start;margin-left:72px">↻ Ver la cascada otra vez</button>
   </div>
@@ -583,7 +581,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
     <div class="cond rv">
       <h3>Antes de cerrar el capital fundador</h3>
       <ul>
-        <li>Formalizar el acuerdo del terreno y obtener la liquidación notarial.</li>
+        <li>Documentar el pago del 85% del terreno y formalizar con el dueño cómo se liquida el saldo.</li>
         <li>Verificar título, uso de suelo, acceso, servicios y permisos.</li>
         <li>Documentar con los socios estratégicos alcance, precios, descuentos de compra, plazos y garantías, y comparar sus cotizaciones con alternativas equivalentes.</li>
         <li>Validar con asesoría jurídica el contrato del préstamo, la garantía y el régimen del terreno.</li>
@@ -604,7 +602,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   </div>
   <div class="quote rv">
     <span class="eyebrow">En una frase</span>
-    <p>Elysian busca $3,000,000 MXN para escriturar el terreno ya apalabrado y terminar la casa demo. El financiamiento genera 15% de interés simple anual, vence a los 24 meses, puede liquidarse antes a partir del mes 12 y está respaldado por el 50% indiviso de la casa demo.</p>
+    <p>Con el 85% del terreno ya pagado, Elysian busca $3,000,000 MXN: $1 M para notaría y permisos, y $2 M para construir la casa demo. El inversionista recibe 15% a 12 meses o 30% a 24 meses, y si no se le liquida en ese plazo, se queda con la casa demo terminada, con valor estimado de $4.0 a $4.5 M.</p>
   </div>
 </div></section>
 </main>
